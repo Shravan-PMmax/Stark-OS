@@ -130,7 +130,7 @@ const holoShell=new THREE.MeshPhysicalMaterial({color:0x42f5ff,emissive:0x00cfff
 const holoLines=new THREE.LineBasicMaterial({color:0x9cffff,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending});
 const holoGlowLines=new THREE.LineBasicMaterial({color:0x238dff,transparent:true,opacity:.62,depthWrite:false,blending:THREE.AdditiveBlending});
 // Crop the projection at the waist: show helmet, shoulders, chest and upper arms only.
-armorModel.traverse(o=>{if(o.isMesh){o.updateMatrix();const p=new THREE.Vector3().setFromMatrixPosition(o.matrix);if(p.y<.86){o.visible=false;return}holoMeshes.push(o);o.material=holoShell.clone();o.material.needsUpdate=true}});
+armorModel.updateMatrixWorld(true);armorModel.traverse(o=>{if(o.isMesh){const p=new THREE.Vector3();o.getWorldPosition(p);if(p.y<.86){o.visible=false;return}holoMeshes.push(o);o.material=holoShell.clone();o.material.needsUpdate=true}});
 armorModel.scale.setScalar(.34);armorModel.rotation.set(0,.12,0);armorDisplay.add(armorModel);
 // Bright double-layer contours make the upper-body projection read as a hologram.
 for(const mesh of holoMeshes){const edges=new THREE.EdgesGeometry(mesh.geometry,10);const glow=new THREE.LineSegments(edges,holoGlowLines);const crisp=new THREE.LineSegments(edges,holoLines);mesh.add(glow,crisp)}
